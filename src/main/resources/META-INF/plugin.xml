@@ -1,0 +1,58 @@
+<idea-plugin>
+    <id>com.remmap.remmap</id>
+    <name>RemMap</name>
+    <vendor email="contact@remmap.com" url="https://remmap.com">RemMap</vendor>
+
+    <description><![CDATA[
+<p>Inline security annotations and a findings tool window from the installed <b>remmap</b> CLI, for AI agents, MCP configs, agent skills, GitHub Actions workflows, Dockerfiles, Kubernetes, Terraform, Snowflake, OpenAPI, network configs, and more.</p>
+<p>The plugin runs the remmap CLI installed on your machine and shows its findings in the editor, so the IDE always reports the same rule IDs and results as <code>remmap scan</code> on the command line and in CI.</p>
+<p>Everything runs locally. The plugin makes no network requests and collects no telemetry.</p>
+<h3>Requirements</h3>
+<p>The <a href="https://github.com/remmapai/remmap">remmap CLI</a> 0.4.0 or newer. For example:</p>
+<pre>uv tool install remmap
+# or
+pipx install remmap
+# or
+brew install remmapai/tap/remmap</pre>
+<p>If the CLI is not found, a notification explains how to install it, and Settings | Tools | RemMap lets you set the path to the executable.</p>
+<h3>Features</h3>
+<ul>
+  <li>Annotates the current file as it is opened and edited, including unsaved changes.</li>
+  <li><b>Tools | RemMap | Scan Project</b> scans the whole project in one pass and lists the findings in the RemMap tool window. Double-click a finding to open its file and line.</li>
+  <li><b>Tools | RemMap | Scan Current File</b> scans the file in the active editor.</li>
+  <li>Code | Inspect Code reports remmap findings in batch inspection results.</li>
+  <li>Findings use the flagship rule IDs (for example INF002, SKL003, MCP001) and link to the matching rule page on remmap.com/tools.</li>
+  <li>Hover over a finding to see the rule title, details, remediation, and OWASP / MITRE ATLAS / CWE mappings.</li>
+  <li>Severity mapping: critical and high are shown as errors, medium as warnings, and low and info as weak warnings.</li>
+</ul>
+<p>Run <code>remmap rules</code> to list every rule the CLI knows.</p>
+<p>Website: <a href="https://remmap.com">https://remmap.com</a> · Source: <a href="https://github.com/remmapai/remmap-jetbrains">github.com/remmapai/remmap-jetbrains</a> · Contact: contact@remmap.com</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.remmap.jetbrains.RemMapSettings"/>
+        <projectService serviceImplementation="com.remmap.jetbrains.RemMapFindingsService"/>
+        <applicationConfigurable parentId="tools" instance="com.remmap.jetbrains.RemMapSettingsConfigurable"
+                                 id="com.remmap.jetbrains.settings" displayName="RemMap"/>
+        <externalAnnotator language="" implementationClass="com.remmap.jetbrains.RemMapExternalAnnotator"/>
+        <localInspection language="" implementationClass="com.remmap.jetbrains.RemMapInspection"
+                         displayName="RemMap security findings" groupName="RemMap" enabledByDefault="true" level="WARNING"/>
+        <toolWindow id="RemMap" anchor="bottom" icon="AllIcons.Toolwindows.Inspection"
+                    factoryClass="com.remmap.jetbrains.RemMapToolWindowFactory"/>
+        <notificationGroup id="RemMap" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="com.remmap.jetbrains.Menu" text="RemMap" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="com.remmap.jetbrains.ScanProject" class="com.remmap.jetbrains.ScanProjectAction"
+                    text="RemMap: Scan Project" description="Scan the whole project with the remmap CLI"/>
+            <action id="com.remmap.jetbrains.ScanCurrentFile" class="com.remmap.jetbrains.ScanCurrentFileAction"
+                    text="RemMap: Scan Current File" description="Scan the current file with the remmap CLI"/>
+            <action id="com.remmap.jetbrains.ClearFindings" class="com.remmap.jetbrains.ClearFindingsAction"
+                    text="RemMap: Clear Findings" description="Clear the RemMap tool window"/>
+        </group>
+    </actions>
+</idea-plugin>
