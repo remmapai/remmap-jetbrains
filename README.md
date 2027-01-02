@@ -4,14 +4,14 @@
 
 Inline security and AI optimization annotations, plus a findings tool window, for AI agents, MCP configs, agent skills, GitHub Actions workflows, Dockerfiles, Kubernetes, Terraform, Snowflake, OpenAPI, network configs, and more. The plugin runs the **remmap CLI** installed on your machine and shows its findings in the editor, so the IDE reports the same rule IDs and results as `remmap scan` on the command line and in CI.
 
-The current flagship release is **remmap 0.26.0**, with **912 rules across 11 modules**. Those modules cover AI security and AI optimization, including deterministic workload offloading, live rulepacks, and OCSF 1.3.0 output.
+The current flagship release is **remmap 0.28.4**, with **942 rules across 11 modules**. Those modules cover AI security and AI optimization, including deterministic workload offloading, live rulepacks, and OCSF 1.3.0 output.
 
 Everything runs locally. The plugin makes no network requests and collects no telemetry.
 
 ## Requirements
 
 - IntelliJ IDEA and other IntelliJ-based IDEs, version 2025.1 or newer (build 251 up to 263.*).
-- The [remmap CLI](https://github.com/remmapai/remmap) 0.26.0 or newer on your machine, so the IDE uses the current rule set. For example:
+- The [remmap CLI](https://github.com/remmapai/remmap) 0.28.4 or newer on your machine, so the IDE uses the current rule set. For example:
 
 ```bash
 uv tool install remmap
@@ -32,7 +32,7 @@ If the CLI is not found, a notification titled **RemMap: CLI not found** explain
 - Findings use the flagship rule IDs (for example `INF002`, `SKL003`, `MCP001`, `OPT001`) and link to the matching rule page on [remmap.com/tools](https://remmap.com/tools).
 - Hover over a finding to see the rule title, details, remediation, and OWASP / MITRE ATLAS / CWE mappings.
 - Severity mapping: critical and high are shown as errors, medium as warnings, and low and info as weak warnings.
-- With remmap 0.26.0, the default project scan reports security findings. Add optimization to the Modules setting to include AI optimization findings, including MCP tool-schema and context-budget checks and deterministic workload offloading.
+- With remmap 0.28.4, the default project scan reports security findings. Add optimization to the Modules setting to include AI optimization findings, including MCP tool-schema and context-budget checks and deterministic workload offloading.
 - Live rulepacks can be synced by the CLI (`remmap packs`) and are used by subsequent scans.
 - The CLI can emit OCSF 1.3.0, SARIF, GitLab Code Quality, HTML, and pull-request comment formats for CI. The plugin displays the same findings in the IDE.
 
@@ -40,7 +40,7 @@ Run `remmap rules` to list every rule the CLI knows.
 
 ## Modules
 
-remmap 0.26.0 ships 912 rules across 11 modules:
+remmap 0.28.4 ships 942 rules across 11 modules:
 
 | Module | Focus |
 | --- | --- |
@@ -67,7 +67,7 @@ Settings are under **Settings | Tools | RemMap**.
 | Setting | Default | Description |
 | --- | --- | --- |
 | Enable inline RemMap annotations | on | Enable inline RemMap annotations from the remmap CLI. |
-| remmap CLI path | `remmap` | Path to the remmap CLI executable (0.26.0 or newer recommended). Leave as `remmap` to search PATH and common install locations. |
+| remmap CLI path | `remmap` | Path to the remmap CLI executable (0.28.4 or newer recommended). Leave as `remmap` to search PATH and common install locations. |
 | Disabled rules | empty | Comma-separated flagship rule IDs to hide, for example `INF001, SKL003`. |
 | Modules | empty | Comma-separated flagship modules to enable: `ai-security`, `optimization`, `finops`, `redteam`, `compliance`, `infra`, `network`, `supply-chain`, `deps`, `secrets`, `runtime`. Requires remmap 0.14.0 or newer; `optimization` requires a release that includes the AI optimization module. |
 | Disabled modules | empty | Comma-separated flagship modules to disable. Requires remmap 0.14.0 or newer. |
